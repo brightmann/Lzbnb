@@ -2,9 +2,12 @@
   "name": "nextjs-blog-1",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "18.x"
+  },
   "scripts": {
     "dev": "concurrently \"next dev\" \"babel -w ./src --out-dir dist --extensions \".ts,.tsx\"\" ",
-    "build": "next build",
+    "build": "NODE_OPTIONS=--openssl-legacy-provider next build",
     "start": "next start",
     "typeorm:build": "babel ./src --out-dir dist --extensions \".ts,.tsx\"",
     "m:create": "typeorm migration:create",
