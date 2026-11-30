@@ -79,7 +79,7 @@ export const getServerSideProps: GetServerSideProps = withSession(
   async (context: GetServerSidePropsContext) => {
     const connection = await getDatabaseConnection();
     const index = context.req.url.indexOf("?");
-    const perPage = 10;
+    const perPage = 5;
     let page: string = "1";
     if (index > -1) {
       const query = querystring.parse(context.req.url.slice(index + 1));
@@ -87,6 +87,7 @@ export const getServerSideProps: GetServerSideProps = withSession(
     }
 
     const [posts, count] = await connection.manager.findAndCount(Post, {
+      order: { createdAt: "DESC" },
       skip: perPage * (Number(page) - 1),
       take: perPage,
     });
