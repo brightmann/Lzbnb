@@ -6,7 +6,7 @@ function MyApp({ Component, pageProps }) {
   return (
     <>
       <Head>
-        <title>刘圳槟的个人博客</title>
+        <title>brite's blog</title>
       </Head>
       <Component {...pageProps} />
     </>
